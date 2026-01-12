@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sequence Localization Prediction</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav">
+            <div class="brand">
+                <a class="brand-link" href="/">SeqPred</a>
+            </div>
+            <nav class="nav-links">
+                <a href="/">Home</a>
+                <a href="/predict" class="active">Predict</a>
+                <a href="/contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+    <div class="container page-hero">
+        <h1>Sequence Localization Prediction</h1>
+        <p>Input DNA/RNA sequences or upload a FASTA file to extract features and predict multi-label classes.</p>
+    </div>
+
+    <main class="container">
+        <section class="card">
+            <form class="form" action="/predict" method="post" enctype="multipart/form-data">
+                <div class="form-row">
+                    <label>Paste Sequence/FASTA:</label>
+                    <textarea name="sequence_text" placeholder=">seq1\nACGT...\n>seq2\nTTGCA..." rows="8"></textarea>
+                </div>
+                <div class="form-row">
+                    <label for="sequence_file">Or Upload File (.fasta/.fa/.txt):</label>
+                    <div class="file-upload">
+                        <input id="sequence_file" class="file-input" type="file" name="sequence_file" accept=".fasta,.fa,.txt" hidden />
+                        <label for="sequence_file" class="file-upload-button">Choose File</label>
+                        <span class="file-upload-name" data-placeholder="No file selected" aria-live="polite">No file selected</span>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit">Run Prediction</button>
+                </div>
+            </form>
+        </section>
+
+        {% if results %}
+        <section class="card">
+            <h2>Prediction Results</h2>
+            {% if model_info %}
+            <div class="model-meta">
+                <div>Model Type: {{ model_info.model_type }}</div>
+                <div>Training Dataset: {{ model_info.dataset }}</div>
+            </div>
+            {% endif %}
+
+            <div class="results">
+                {% for r in results %}
+                <div class="result-item">
+                    <div class="result-head">
+                        <div class="seq-name">{{ r.name }}</div>
+                        <div class="best">Best Label Index: {{ r.best_index }}, Confidence: {{ '%.4f'|format(r.best_score) }}</div>
+                    </div>
+                    <div class="probs">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Label</th>
+                                    <th>Predicted</th>
+                                    <th>Probability</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for p in r.probabilities %}
+                                <tr>
+                                    <td>{{ loop.index0 }}</td>
+                                    <td>{% if r.labels[loop.index0] == 1 %}1{% else %}0{% endif %}</td>
+                                    <td>{{ '%.4f'|format(p) }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <span>Powered by Nucleotide Transformer & Ensemble Model</span>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const fileInput = document.getElementById("sequence_file");
+            const fileName = document.querySelector(".file-upload-name");
+            if (fileInput && fileName) {
+                fileInput.addEventListener("change", () => {
+                    const name = fileInput.files && fileInput.files.length
+                        ? fileInput.files[0].name
+                        : fileName.dataset.placeholder;
+                    fileName.textContent = name;
+                });
+            }
+        });
+    </script>
+</body>
+<!-- Blue and white primary palette defined in style.css -->
+</html>
+
+

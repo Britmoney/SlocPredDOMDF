@@ -1,0 +1,334 @@
+{
+  "total_motifs": 34439,
+  "top_k": 20,
+  "kmer_frequencies": [
+    {
+      "kmer": "CTG",
+      "frequency": 53484
+    },
+    {
+      "kmer": "CAG",
+      "frequency": 53015
+    },
+    {
+      "kmer": "AAA",
+      "frequency": 48435
+    },
+    {
+      "kmer": "AGA",
+      "frequency": 48085
+    },
+    {
+      "kmer": "TGG",
+      "frequency": 44831
+    },
+    {
+      "kmer": "CCA",
+      "frequency": 44659
+    },
+    {
+      "kmer": "AAG",
+      "frequency": 43923
+    },
+    {
+      "kmer": "GAA",
+      "frequency": 43769
+    },
+    {
+      "kmer": "GAG",
+      "frequency": 42913
+    },
+    {
+      "kmer": "GGA",
+      "frequency": 42846
+    },
+    {
+      "kmer": "CCT",
+      "frequency": 42586
+    },
+    {
+      "kmer": "TTT",
+      "frequency": 41819
+    },
+    {
+      "kmer": "AGG",
+      "frequency": 39423
+    },
+    {
+      "kmer": "TGA",
+      "frequency": 38879
+    },
+    {
+      "kmer": "AGC",
+      "frequency": 38876
+    },
+    {
+      "kmer": "CCC",
+      "frequency": 38100
+    },
+    {
+      "kmer": "GCC",
+      "frequency": 37853
+    },
+    {
+      "kmer": "ACA",
+      "frequency": 36409
+    },
+    {
+      "kmer": "GCT",
+      "frequency": 36405
+    },
+    {
+      "kmer": "TCT",
+      "frequency": 36040
+    }
+  ],
+  "kmer_by_type": {
+    "3mer": [
+      {
+        "kmer": "CTG",
+        "frequency": 53484
+      },
+      {
+        "kmer": "CAG",
+        "frequency": 53015
+      },
+      {
+        "kmer": "AAA",
+        "frequency": 48435
+      },
+      {
+        "kmer": "AGA",
+        "frequency": 48085
+      },
+      {
+        "kmer": "TGG",
+        "frequency": 44831
+      },
+      {
+        "kmer": "CCA",
+        "frequency": 44659
+      },
+      {
+        "kmer": "AAG",
+        "frequency": 43923
+      },
+      {
+        "kmer": "GAA",
+        "frequency": 43769
+      },
+      {
+        "kmer": "GAG",
+        "frequency": 42913
+      },
+      {
+        "kmer": "GGA",
+        "frequency": 42846
+      },
+      {
+        "kmer": "CCT",
+        "frequency": 42586
+      },
+      {
+        "kmer": "TTT",
+        "frequency": 41819
+      },
+      {
+        "kmer": "AGG",
+        "frequency": 39423
+      },
+      {
+        "kmer": "TGA",
+        "frequency": 38879
+      },
+      {
+        "kmer": "AGC",
+        "frequency": 38876
+      },
+      {
+        "kmer": "CCC",
+        "frequency": 38100
+      },
+      {
+        "kmer": "GCC",
+        "frequency": 37853
+      },
+      {
+        "kmer": "ACA",
+        "frequency": 36409
+      },
+      {
+        "kmer": "GCT",
+        "frequency": 36405
+      },
+      {
+        "kmer": "TCT",
+        "frequency": 36040
+      }
+    ],
+    "4mer": [
+      {
+        "kmer": "AGAA",
+        "frequency": 16272
+      },
+      {
+        "kmer": "CCTG",
+        "frequency": 16122
+      },
+      {
+        "kmer": "CCAG",
+        "frequency": 15873
+      },
+      {
+        "kmer": "AAAA",
+        "frequency": 15844
+      },
+      {
+        "kmer": "CTGG",
+        "frequency": 15704
+      },
+      {
+        "kmer": "GCTG",
+        "frequency": 15395
+      },
+      {
+        "kmer": "CAGC",
+        "frequency": 15202
+      },
+      {
+        "kmer": "AAGA",
+        "frequency": 15133
+      },
+      {
+        "kmer": "GAAG",
+        "frequency": 14996
+      },
+      {
+        "kmer": "GGAG",
+        "frequency": 14502
+      },
+      {
+        "kmer": "CAGA",
+        "frequency": 14481
+      },
+      {
+        "kmer": "AGGA",
+        "frequency": 14401
+      },
+      {
+        "kmer": "TGGA",
+        "frequency": 14295
+      },
+      {
+        "kmer": "CTGC",
+        "frequency": 14164
+      },
+      {
+        "kmer": "GCAG",
+        "frequency": 13885
+      },
+      {
+        "kmer": "TTTT",
+        "frequency": 13486
+      },
+      {
+        "kmer": "GAAA",
+        "frequency": 13119
+      },
+      {
+        "kmer": "AGAG",
+        "frequency": 12974
+      },
+      {
+        "kmer": "CAGG",
+        "frequency": 12775
+      },
+      {
+        "kmer": "GAGA",
+        "frequency": 12658
+      }
+    ],
+    "5mer": [
+      {
+        "kmer": "AAGAA",
+        "frequency": 5625
+      },
+      {
+        "kmer": "GAAGA",
+        "frequency": 5528
+      },
+      {
+        "kmer": "AGAAG",
+        "frequency": 5393
+      },
+      {
+        "kmer": "CCTGG",
+        "frequency": 5306
+      },
+      {
+        "kmer": "AAAAA",
+        "frequency": 5219
+      },
+      {
+        "kmer": "AGAAA",
+        "frequency": 5178
+      },
+      {
+        "kmer": "TGCTG",
+        "frequency": 4987
+      },
+      {
+        "kmer": "CTGGA",
+        "frequency": 4949
+      },
+      {
+        "kmer": "TGGAG",
+        "frequency": 4901
+      },
+      {
+        "kmer": "AGGAG",
+        "frequency": 4876
+      },
+      {
+        "kmer": "CCCAG",
+        "frequency": 4833
+      },
+      {
+        "kmer": "GAGGA",
+        "frequency": 4820
+      },
+      {
+        "kmer": "AGCTG",
+        "frequency": 4702
+      },
+      {
+        "kmer": "CAGCA",
+        "frequency": 4683
+      },
+      {
+        "kmer": "AGCAG",
+        "frequency": 4647
+      },
+      {
+        "kmer": "TTTTT",
+        "frequency": 4639
+      },
+      {
+        "kmer": "GCTGG",
+        "frequency": 4589
+      },
+      {
+        "kmer": "CCAGC",
+        "frequency": 4588
+      },
+      {
+        "kmer": "CAGCC",
+        "frequency": 4507
+      },
+      {
+        "kmer": "GAAAA",
+        "frequency": 4449
+      }
+    ]
+  }
+}

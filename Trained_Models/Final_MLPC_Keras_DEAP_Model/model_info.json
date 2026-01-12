@@ -1,0 +1,17 @@
+{
+    "model_type": "MLPC + Keras Ensemble with DEAP GA Weight Optimization",
+    "dataset": "NT_ENN_ADA",
+    "cv_folds": 5,
+    "optimal_weights": [
+        0.2542554212243459,
+        0.7457445787756539
+    ],
+    "seed": 42,
+    "deap_params": {
+        "population_size": 50,
+        "generations": 100,
+        "mutation_rate": 0.1,
+        "crossover_rate": 0.8,
+        "elite_size": 5
+    }
+}

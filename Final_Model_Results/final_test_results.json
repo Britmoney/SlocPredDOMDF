@@ -1,0 +1,58 @@
+{
+    "model_info": {
+        "model_type": "MLPC + Keras Ensemble with DEAP GA Weight Optimization",
+        "dataset": "NT_ENN_ADA",
+        "cv_folds": 5,
+        "optimal_weights": [
+            0.2542554212243459,
+            0.7457445787756539
+        ],
+        "seed": 42,
+        "deap_params": {
+            "population_size": 50,
+            "generations": 100,
+            "mutation_rate": 0.1,
+            "crossover_rate": 0.8,
+            "elite_size": 5
+        }
+    },
+    "optimal_weights": [
+        0.2542554212243459,
+        0.7457445787756539
+    ],
+    "test_metrics": {
+        "MR1": 0.9743354720439963,
+        "MR2": 0.9899803536345776,
+        "MR3": 0.9876283232429587,
+        "MR4": 0.9846100034977264,
+        "MR5": 0.9827245804540967,
+        "MR6": 0.030719482619240096,
+        "MR7": 0.0,
+        "MR8": 0.0,
+        "MR9": 0
+    },
+    "test_metrics_other": {
+        "Absolute_False": 0.3673602931553462,
+        "Absolute_True": 0.021594032194738908,
+        "Accuracy": 0.3966688167218175,
+        "Aiming": 0.47027875932471036,
+        "Coverage": 0.8311248527679718,
+        "Mean_Confidence": 0.999957028486456
+    },
+    "cross_validation_metrics": {
+        "MR1": 0.9797450363999216,
+        "MR2": 0.9376784081432733,
+        "MR3": 0.9413031428645402,
+        "MR4": 0.884443874444844,
+        "MR5": 0.862439313536856,
+        "MR6": 0.5854641581563397,
+        "MR7": 0.15006185717197132,
+        "MR8": 0.011063716241340844,
+        "MR9": 0.0,
+        "Absolute_False": 0.1553667392883079,
+        "Absolute_True": 0.2714596949891067,
+        "Accuracy": 0.66766358889234,
+        "Aiming": 0.8133784106235084,
+        "Coverage": 0.7463155929038312
+    }
+}
