@@ -1,6 +1,6 @@
 ## **SlocPredDOMDF: Multi-label subcellular localization prediction system based on Nucleotide Transformer feature extraction combined with DEAP-Optimized MLP and DNN Fusion**
 
-## Abstract
+## Abstract.
 
 mRNA subcellular localization, as an important direction in molecular biology research, demonstrates its scientific value in three dimensions: First, it reveals the spatiotemporal specificity of gene expression regulation, providing molecular-level explanations for understanding fundamental life processes such as cell differentiation and embryonic development. Second, this research elucidates the pathogenic mechanisms of numerous major diseases (such as malignant tumors and neurodegenerative diseases), more crucially, it opens innovative pathways for developing novel nucleic acid therapeutics and precision diagnosis and treatment strategies.
 
@@ -11,7 +11,6 @@ Notably, this study is the first to introduce DeepLift (Deep Learning Important 
 ## Keywords
 
 Nucleotide Transformer; Multi-label Multi-layer Perceptron; Deep Neural Network Classifier; Dual-stage Sampling Mechanism; DeepLift Feature Attribution
-
 
 ## Run Code
 
