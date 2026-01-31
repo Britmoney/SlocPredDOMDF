@@ -23,9 +23,9 @@ torch.backends.cudnn.deterministic = True
 torch.backends.cudnn.benchmark = False
 try:
     import deeplift
-    print(f"DeepLift版本: {deeplift.__version__}")
+    print(f"DeepLift version: {deeplift.__version__}")
     DEEPLIFT_AVAILABLE = True
-    print("✓ DeepLift库已安装")
+    print("DeepLift library is installed")
 except ImportError as e:
     DEEPLIFT_AVAILABLE = False
     print(f"Warning: DeepLift not available. Error: {e}")
@@ -58,14 +58,14 @@ class DeepLiftExplainerNT:
         self._setup_deeplift_model()
     def _setup_deeplift_model(self):
         if not DEEPLIFT_AVAILABLE:
-            raise ImportError("DeepLift库未安装，请使用: pip install deeplift")
-        print(" 使用DeepLift方法进行特征归因分析（NTransformer版本）")
+            raise ImportError("DeepLift library not installed, please run: pip install deeplift")
+        print(" Using DeepLift method for feature attribution analysis (NTransformer version)")
         self.deeplift_model = "deeplift_available"
     def explain_instances_with_sequences(self, sequences: List[str],
                                          embeddings: np.ndarray,
                                          reference_embeddings: Optional[np.ndarray] = None,
                                          sample_indices: Optional[List[int]] = None) -> Dict:
-        print(f"开始DeepLift实例解释（序列回溯），样本数量: {len(sequences)}")
+        print(f"Starting DeepLift instance explanation (sequence backtrace), sample count: {len(sequences)}")
         if reference_embeddings is None:
             reference_embeddings = np.zeros_like(embeddings[:1])
         explanations = {}
@@ -92,7 +92,7 @@ class DeepLiftExplainerNT:
                 if self.nt_model is not None and self.tokenizer is not None and seq is not None:
                     try:
                         if not seq or len(seq.strip()) == 0:
-                            raise ValueError("序列为空")
+                            raise ValueError("Sequence is empty")
                         max_length = getattr(self.tokenizer, 'model_max_length', 2048)
                         effective_max_length = max_length - 10
                         seq_original = seq
@@ -109,7 +109,7 @@ class DeepLiftExplainerNT:
                                 'end_pos': end,
                                 'mid_point': mid_point
                             }
-                            print(f"警告: 序列 {sample_idx} 过长 ({len(seq)}), 截断到中点附近 {len(seq_to_use)} (位置 {start}-{end})")
+                            print(f"Warning: Sequence {sample_idx} is too long ({len(seq)}), truncated to near midpoint {len(seq_to_use)} (position {start}-{end})")
                         else:
                             seq_to_use = seq
                             seq_truncation_info = {
@@ -129,7 +129,7 @@ class DeepLiftExplainerNT:
                         if not all(c.upper() in valid_chars for c in seq_to_use):
                             seq_to_use_filtered = ''.join(c for c in seq_to_use if c.upper() in valid_chars)
                             if len(seq_to_use_filtered) == 0:
-                                raise ValueError("序列不包含有效DNA字符")
+                                raise ValueError("Sequence does not contain valid DNA characters")
                             seq_to_use = seq_to_use_filtered
                             seq_encoding_info['sequence_used'] = seq_to_use
                         token_embeddings, tokens, token_positions = get_token_embeddings_nt(
@@ -144,7 +144,7 @@ class DeepLiftExplainerNT:
                             seq_to_use, tokens, token_attribution, token_positions
                         )
                     except Exception as e:
-                        print(f"警告: 序列 {sample_idx} 的回溯失败: {e}")
+                        print(f"Warning: Traceback failed for sequence {sample_idx}: {e}")
                         sequence_attribution = None
                         token_attribution = None
                         tokens = None
@@ -180,7 +180,7 @@ class DeepLiftExplainerNT:
                     'sequence_encoding_info': seq_encoding_info
                 }
         except Exception as e:
-            print(f"DeepLift解释过程出错: {e}")
+            print(f"Error during DeepLift explanation process: {e}")
             raise e
         return explanations
     def _compute_feature_attribution(self, sample_embedding: np.ndarray,
@@ -362,7 +362,7 @@ class DeepLiftExplainerNT:
         return save_path
     def compute_global_importance(self, X_samples: np.ndarray,
                                 sample_size: int = 100) -> Dict:
-        print(f"计算全局特征重要性，使用样本数: {min(sample_size, len(X_samples))}")
+        print(f"Calculate global feature importance using the number of samples: {min(sample_size, len(X_samples))}")
         np.random.seed(SEED)
         if len(X_samples) > sample_size:
             indices = np.random.choice(len(X_samples), sample_size, replace=False)
@@ -480,9 +480,9 @@ class DeepLiftExplainerNT:
                 if motif_str and len(motif_str) >= 3 and all(c in "ATGC" for c in motif_str):
                     all_motifs.append(motif_str)
         if len(all_motifs) == 0:
-            print("未找到高重要性motifs，无法进行k-mer分析")
+            print("No high-importance motifs were found, and k-mer analysis could not be performed")
             return None
-        print(f"\n从 {len(all_motifs)} 个高重要性片段中提取k-mer...")
+        print(f"\nExtracting k-mers from {len(all_motifs)} high-importance segments...")
         sorted_counts = analyze_motif_frequencies(all_motifs, top_k=top_k)
         kmer_output = {
             "total_motifs": len(all_motifs),
@@ -506,19 +506,19 @@ class DeepLiftExplainerNT:
         kmer_txt_file = os.path.join(save_dir, "top_kmer_analysis.txt")
         with open(kmer_txt_file, "w", encoding="utf-8") as f:
             f.write("="*60 + "\n")
-            f.write("DeepLift分析 - Top K-mer 统计\n")
+            f.write("DeepLift Analysis - Top K-mer Statistics\n")
             f.write("="*60 + "\n\n")
-            f.write(f"总motif数量: {len(all_motifs)}\n")
-            f.write(f"显示Top {top_k}个最频繁的k-mer\n\n")
+            f.write(f"Total motifs: {len(all_motifs)}\n")
+            f.write(f"Showing top {top_k} most frequent k-mers\n\n")
             f.write("-"*60 + "\n")
-            f.write(f"Top {top_k} 最频繁的K-mer（所有类型）\n")
+            f.write(f"Top {top_k} Most Frequent K-mers (All Types)\n")
             f.write("-"*60 + "\n")
             f.write(f"{'K-mer':<20} | {'Frequency':<10}\n")
             f.write("-"*60 + "\n")
             for kmer, freq in sorted_counts[:top_k]:
                 f.write(f"{kmer:<20} | {freq:<10}\n")
             f.write("\n" + "-"*60 + "\n")
-            f.write(f"Top {top_k} 最频繁的3-mer\n")
+            f.write(f"Top {top_k} Most Frequent 3-mers\n")
             f.write("-"*60 + "\n")
             f.write(f"{'3-mer':<20} | {'Frequency':<10}\n")
             f.write("-"*60 + "\n")
@@ -526,7 +526,7 @@ class DeepLiftExplainerNT:
             for kmer, freq in three_mers[:top_k]:
                 f.write(f"{kmer:<20} | {freq:<10}\n")
             f.write("\n" + "-"*60 + "\n")
-            f.write(f"Top {top_k} 最频繁的4-mer\n")
+            f.write(f"Top {top_k} Most Frequent 4-mers\n")
             f.write("-"*60 + "\n")
             f.write(f"{'4-mer':<20} | {'Frequency':<10}\n")
             f.write("-"*60 + "\n")
@@ -534,14 +534,14 @@ class DeepLiftExplainerNT:
             for kmer, freq in four_mers[:top_k]:
                 f.write(f"{kmer:<20} | {freq:<10}\n")
             f.write("\n" + "-"*60 + "\n")
-            f.write(f"Top {top_k} 最频繁的5-mer\n")
+            f.write(f"Top {top_k} Most Frequent 5-mers\n")
             f.write("-"*60 + "\n")
             f.write(f"{'5-mer':<20} | {'Frequency':<10}\n")
             f.write("-"*60 + "\n")
             five_mers = [(kmer, freq) for kmer, freq in sorted_counts if len(kmer) == 5]
             for kmer, freq in five_mers[:top_k]:
                 f.write(f"{kmer:<20} | {freq:<10}\n")
-        print(f"\nK-mer分析结果已保存:")
+        print(f"\nK-mer analysis results saved:")
         print(f"  - {kmer_file}")
         print(f"  - {kmer_txt_file}")
         return kmer_output
@@ -565,9 +565,9 @@ def read_fasta(file_path):
 def load_original_sequences(original_data_dir: str) -> Dict[str, str]:
     sequence_dict = {}
     if not os.path.exists(original_data_dir):
-        print(f"警告: 原始数据目录不存在: {original_data_dir}")
+        print(f"Warning: Original data directory does not exist: {original_data_dir}")
         return sequence_dict
-    print(f"从 {original_data_dir} 加载原始序列...")
+    print(f"Loading original sequences from {original_data_dir}...")
     for file_name in sorted(os.listdir(original_data_dir)):
         if file_name.endswith(".txt"):
             file_path = os.path.join(original_data_dir, file_name)
@@ -575,15 +575,15 @@ def load_original_sequences(original_data_dir: str) -> Dict[str, str]:
                 sequences = read_fasta(file_path)
                 for name, seq in sequences:
                     sequence_dict[name] = seq
-                print(f"  已加载 {file_name}: {len(sequences)} 条序列")
+                print(f"  Loaded {file_name}: {len(sequences)} sequences")
             except Exception as e:
-                print(f"  警告: 加载 {file_name} 失败: {e}")
-    print(f"总共加载了 {len(sequence_dict)} 条原始序列")
+                print(f"  Warning: Failed to load {file_name}: {e}")
+    print(f"Total loaded sequences: {len(sequence_dict)}")
     return sequence_dict
 def load_model_and_data_nt(model_dir: str = "Trained_Models/Final_MLPC_Keras_DEAP_Model",
                           test_data_dir: str = "NT_testdata",
                           original_data_dir: Optional[str] = "Original_testdata"):
-    print("加载模型和数据...")
+    print("Loading model and data...")
     mlpc_model = joblib.load(os.path.join(model_dir, "final_mlpc_model.pkl"))
     keras_model = keras.models.load_model(os.path.join(model_dir, "final_keras_model.h5"))
     scaler = joblib.load(os.path.join(model_dir, "final_scaler.pkl"))
@@ -592,8 +592,8 @@ def load_model_and_data_nt(model_dir: str = "Trained_Models/Final_MLPC_Keras_DEA
     if original_data_dir and os.path.exists(original_data_dir):
         original_sequences_dict = load_original_sequences(original_data_dir)
     else:
-        print(f"注意: 原始数据目录不存在或未指定: {original_data_dir}")
-        print("将无法进行序列回溯")
+        print(f"Note: Original data directory does not exist or is not specified: {original_data_dir}")
+        print("Sequence traceback will not be performed")
     test_data_list = []
     test_label_list = []
     sample_names_list = []
@@ -643,9 +643,9 @@ def load_model_and_data_nt(model_dir: str = "Trained_Models/Final_MLPC_Keras_DEA
     X_test = np.concatenate(test_data_list, axis=0)
     y_test = np.concatenate(test_label_list, axis=0)
     X_test = X_test.reshape(X_test.shape[0], -1)
-    print(f"数据加载完成: X_test={X_test.shape}, y_test={y_test.shape}")
-    print(f"样本名称数量: {len(sample_names_list)}")
-    print(f"成功匹配原始序列: {matched_count}/{len(sample_names_list)} ({matched_count/len(sample_names_list)*100:.1f}%)")
+    print(f"Data loading complete: X_test={X_test.shape}, y_test={y_test.shape}")
+    print(f"Number of sample names: {len(sample_names_list)}")
+    print(f"Successfully matched original sequences: {matched_count}/{len(sample_names_list)} ({matched_count/len(sample_names_list)*100:.1f}%)")
     return (mlpc_model, keras_model, scaler, optimal_weights,
             X_test, y_test, sample_names_list, sequences_list)
 def run_deeplift_analysis_nt(model_dir: str = "Trained_Models/Final_MLPC_Keras_DEAP_Model",
@@ -654,7 +654,7 @@ def run_deeplift_analysis_nt(model_dir: str = "Trained_Models/Final_MLPC_Keras_D
                              n_samples: Optional[int] = None,
                              save_dir: str = "DeepLift_Results_NT"):
     print("="*60)
-    print("DeepLift可解释性分析（NTransformer版本 - 支持序列回溯）")
+    print("DeepLift Explainability Analysis (NTransformer)")
     print("="*60)
     os.makedirs(save_dir, exist_ok=True)
     mlpc_model, keras_model, scaler, optimal_weights, X_test, y_test, sample_names, sequences = \
@@ -663,7 +663,7 @@ def run_deeplift_analysis_nt(model_dir: str = "Trained_Models/Final_MLPC_Keras_D
     nt_model = None
     tokenizer = None
     try:
-        print("加载Nucleotide Transformer模型...")
+        print("Loading Nucleotide Transformer model...")
         nt_model = AutoModel.from_pretrained(
             nt_model_path,
             trust_remote_code=True,
@@ -677,10 +677,10 @@ def run_deeplift_analysis_nt(model_dir: str = "Trained_Models/Final_MLPC_Keras_D
             use_fast=True,
             local_files_only=True
         )
-        print("✓ NTransformer模型加载成功")
+        print(" NTransformer model loaded successfully")
     except Exception as e:
-        print(f"警告: NTransformer模型加载失败: {e}")
-        print("将仅进行特征级别的分析，无法回溯到序列")
+        print(f"Warning: NTransformer model loading failed: {e}")
+        print("Only feature-level analysis will be performed, and sequence traceback will not be possible")
     try:
         explainer = DeepLiftExplainerNT(
             keras_model=keras_model,
@@ -691,9 +691,9 @@ def run_deeplift_analysis_nt(model_dir: str = "Trained_Models/Final_MLPC_Keras_D
             tokenizer=tokenizer,
             device=device
         )
-        print("DeepLift解释器初始化成功")
+        print("DeepLift interpreter initialization successful")
     except Exception as e:
-        print(f"DeepLift解释器初始化失败: {e}")
+        print(f"DeepLift interpreter initialization failed: {e}")
         return
     if n_samples is None:
         n_samples = 10
@@ -706,23 +706,23 @@ def run_deeplift_analysis_nt(model_dir: str = "Trained_Models/Final_MLPC_Keras_D
     selected_sequences = [sequences[i] if i < len(sequences) and sequences[i] is not None else None
                          for i in sample_indices]
     sequences_available = sum(1 for s in selected_sequences if s is not None)
-    print(f"DeepLift可解释性分析: 成功获取 {sequences_available}/{n_samples} 条原始序列用于回溯")
+    print(f"Successfully obtained {sequences_available}/{n_samples} original sequences for traceback")
     if sequences_available == 0:
-        print("警告: 没有可用的原始序列，将仅进行特征级别的分析")
+        print("Warning: No available original sequences, only feature-level analysis will be performed")
     elif nt_model is None or tokenizer is None:
-        print("警告: NTransformer模型不可用，无法进行序列级别的回溯")
-    print(f"DeepLift可解释性分析将使用 {n_samples} 个样本")
+        print("Warning: NTransformer model is not available, sequence-level traceback cannot be performed")
+    print(f"DeepLift interpretability analysis will use {n_samples} samples")
     all_sequences_for_kmer = sequences
     all_samples_for_kmer = X_test
     all_names_for_kmer = sample_names
-    print(f"K-mer分析将使用所有 {len(all_sequences_for_kmer)} 个样本的序列进行回溯")
+    print(f"K-mer analysis will use all {len(all_sequences_for_kmer)} samples for traceback")
     if any(seq is not None for seq in selected_sequences) and nt_model is not None and tokenizer is not None:
-        print("\n步骤1: 生成实例级解释（序列回溯）...")
+        print("\nStep 1: Generate instance-level explanations (sequence traceback)...")
         explanations = explainer.explain_instances_with_sequences(
             selected_sequences, selected_samples, sample_indices=sample_indices
         )
     else:
-        print("\n步骤1: 生成实例级解释（仅特征级别）...")
+        print("\nStep 1: Generate instance-level explanations (feature-level only)...")
         explanations = {}
         for i, (embedding, name, seq) in enumerate(zip(selected_samples, selected_names, selected_sequences)):
             sample_idx = sample_indices[i]
@@ -742,7 +742,7 @@ def run_deeplift_analysis_nt(model_dir: str = "Trained_Models/Final_MLPC_Keras_D
                 'reference': np.zeros_like(embedding),
                 'method': 'deeplift_nt'
             }
-    print("\n步骤2: 生成局部可解释性分析（实例解释可视化）...")
+    print("\nStep 2: Generate local explainability analysis (instance explanation visualization)...")
     instance_plots = []
     instance_plots_simple = []
     for sample_id, explanation in explanations.items():
@@ -755,28 +755,28 @@ def run_deeplift_analysis_nt(model_dir: str = "Trained_Models/Final_MLPC_Keras_D
             explanation, sample_id, save_dir
         )
         instance_plots_simple.append(plot_path_simple)
-        print(f"  保存实例解释图: {plot_path_simple}")
-    print("\n步骤3: 计算全局特征重要性...")
+        print(f"  Save instance explanation plot: {plot_path_simple}")
+    print("\nStep 3: Compute global feature importance...")
     global_results = explainer.compute_global_importance(X_test, sample_size=len(X_test))
     global_plot_path = None
     if global_results:
-        print("\n步骤4: 生成全局重要性可视化...")
+        print("\nStep 4: Generate global importance visualization...")
         global_plot_path = explainer.visualize_global_importance(global_results, save_dir)
-        print(f"  保存全局重要性图: {global_plot_path}")
+        print(f"  Save global importance plot: {global_plot_path}")
         np.save(os.path.join(save_dir, "global_feature_importance.npy"),
                 global_results['global_importance'])
         np.save(os.path.join(save_dir, "feature_importance_std.npy"),
                 global_results['importance_std'])
-    print("\n步骤5: 对所有样本进行序列回溯并提取K-mer...")
+    print("\nStep 5: Sequence traceback and K-mer extraction for all samples...")
     if any(seq is not None for seq in all_sequences_for_kmer) and nt_model is not None and tokenizer is not None:
-        print(f"正在对所有 {len(all_sequences_for_kmer)} 个样本进行序列回溯...")
+        print(f"Sequence traceback for all {len(all_sequences_for_kmer)} samples...")
         all_explanations_for_kmer = explainer.explain_instances_with_sequences(
             all_sequences_for_kmer, all_samples_for_kmer, sample_indices=None
         )
-        print(f"成功完成 {len(all_explanations_for_kmer)} 个样本的序列回溯")
+        print(f"Successfully completed sequence traceback for {len(all_explanations_for_kmer)} samples")
         kmer_results = explainer.extract_and_save_kmer_analysis(all_explanations_for_kmer, save_dir, top_k=20)
     else:
-        print("警告: 无法对所有样本进行序列回溯，将仅使用DeepLift分析的样本进行K-mer分析")
+        print("Warning: Cannot perform sequence traceback for all samples, will only use samples from DeepLift analysis for K-mer analysis")
         kmer_results = explainer.extract_and_save_kmer_analysis(explanations, save_dir, top_k=20)
     analysis_summary = {
         "analysis_type": "DeepLift_NT",
@@ -797,7 +797,7 @@ def run_deeplift_analysis_nt(model_dir: str = "Trained_Models/Final_MLPC_Keras_D
         "sequence_encoding_info": {
             "seed": SEED,
             "deterministic": True,
-            "note": "序列编码已固定，确保相同序列产生相同结果"
+            "note": "Sequence encoding is fixed to ensure the same sequence produces the same result"
         },
         "output_files": {
             "instance_explanations": instance_plots_simple,
@@ -826,32 +826,32 @@ def run_deeplift_analysis_nt(model_dir: str = "Trained_Models/Final_MLPC_Keras_D
     }
     with open(os.path.join(save_dir, "deeplift_nt_analysis_summary.json"), 'w', encoding='utf-8') as f:
         json.dump(analysis_summary, f, indent=4, ensure_ascii=False)
-    print(f"\n分析完成! 结果保存在: {save_dir}/")
-    print("生成的文件:")
-    print(f"- deeplift_nt_analysis_summary.json: 分析摘要")
-    print(f"- deeplift_explanation_*.png: 局部可解释性分析图（简单样式，{len(instance_plots_simple)}个）")
+    print(f"\nAnalysis completed! Results saved to: {save_dir}/")
+    print("Generated files:")
+    print(f"- deeplift_nt_analysis_summary.json: Analysis summary")
+    print(f"- deeplift_explanation_*.png: Local explainability analysis plots (simple style, {len(instance_plots_simple)} samples)")
     if instance_plots:
-        print(f"- deeplift_sequence_explanation_*.png: 序列级别解释图 ({len(instance_plots)}个)")
+        print(f"- deeplift_sequence_explanation_*.png: Sequence-level explanation plots ({len(instance_plots)} samples)")
     if global_plot_path:
-        print(f"- deeplift_global_importance.png: 全局特征重要性可视化")
-        print(f"- global_feature_importance.npy: 全局特征重要性数据")
-        print(f"- feature_importance_std.npy: 特征重要性标准差数据")
+        print(f"- deeplift_global_importance.png: Global feature importance visualization")
+        print(f"- global_feature_importance.npy: Global feature importance data")
+        print(f"- feature_importance_std.npy: Feature importance standard deviation data")
     if kmer_results:
-        print(f"- top_kmer_analysis.json: K-mer分析结果（JSON格式）")
-        print(f"- top_kmer_analysis.txt: K-mer分析结果（文本格式，包含Top 20的3-mer、4-mer、5-mer）")
+        print(f"- top_kmer_analysis.json: K-mer analysis results (JSON format)")
+        print(f"- top_kmer_analysis.txt: K-mer analysis results (text format, including Top 20 3-mer, 4-mer, 5-mer)")
     return analysis_summary
 if __name__ == "__main__":
     try:
         if not DEEPLIFT_AVAILABLE:
-            print("错误: DeepLift库未安装")
-            print("请运行: pip install deeplift")
+            print("Error: DeepLift library is not installed")
+            print("Please run: pip install deeplift")
         else:
             results = run_deeplift_analysis_nt()
             if results:
-                print("\n✓ DeepLift分析完成!")
+                print("\n DeepLift analysis completed!")
             else:
-                print("\n✗ DeepLift分析失败!")
+                print("\n DeepLift analysis failed!")
     except Exception as e:
-        print(f"\n✗ 分析过程中出现错误: {e}")
+        print(f"\n Analysis failed: {e}")
         import traceback
         traceback.print_exc()

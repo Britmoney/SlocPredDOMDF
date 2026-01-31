@@ -116,7 +116,7 @@ def load_ensemble_model(model_path):
     return model
 def get_token_embeddings_nt(model, tokenizer, sequence, device, max_length=2048):
     if not sequence or len(sequence.strip()) == 0:
-        raise ValueError("序列为空")
+        raise ValueError("Sequence is empty")
     effective_max_length = max_length - 10
     if len(sequence) > effective_max_length:
         mid_point = len(sequence) // 2
@@ -135,7 +135,7 @@ def get_token_embeddings_nt(model, tokenizer, sequence, device, max_length=2048)
     attention_mask = enc["attention_mask"].to(device)
     vocab_size = len(tokenizer)
     if (input_ids >= vocab_size).any():
-        raise ValueError(f"Token IDs超出词汇表范围 (vocab_size={vocab_size})")
+        raise ValueError(f"Token IDs out of vocabulary range (vocab_size={vocab_size})")
     with torch.no_grad():
         try:
             outputs = model(
@@ -147,7 +147,7 @@ def get_token_embeddings_nt(model, tokenizer, sequence, device, max_length=2048)
         except RuntimeError as e:
             if "CUDA" in str(e) or "cuda" in str(e):
                 torch.cuda.empty_cache()
-                raise RuntimeError(f"CUDA错误，可能是序列过长或包含无效token: {e}")
+                raise RuntimeError(f"CUDA error, possibly due to sequence length or invalid tokens: {e}")
             raise
     if hasattr(outputs, "last_hidden_state"):
         hidden = outputs.last_hidden_state

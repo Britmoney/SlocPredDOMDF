@@ -86,7 +86,7 @@ def find_high_importance_regions_from_sequence(sequence: str, token_positions: L
 def analyze_motif_frequencies(all_motifs: List[str], top_k: int = 20):
     k_values = [3, 4, 5, 6]
     combined_counts = defaultdict(int)
-    print(f"从 {len(all_motifs)} 个高重要性片段中提取 k-mers (k={k_values})...")
+    print(f"Extracting k-mers from {len(all_motifs)} high-importance fragments (k={k_values})...")
     for motif in all_motifs:
         if len(motif) <= 8:
             combined_counts[motif] += 1
@@ -98,7 +98,7 @@ def analyze_motif_frequencies(all_motifs: List[str], top_k: int = 20):
                         combined_counts[kmer] += 1
     sorted_counts = sorted(combined_counts.items(), key=lambda x: x[1], reverse=True)
     print("\n" + "="*40)
-    print(f"Top {top_k} 最频繁的高重要性 K-mers")
+    print(f"Top {top_k} Most Frequent High-Importance K-mers")
     print("="*40)
     print(f"{'Motif/K-mer':<20} | {'Frequency':<10}")
     print("-" * 32)
@@ -136,9 +136,9 @@ def main():
     sequences, labels = load_fasta_data(DATA_PATH)
     pos_indices = [i for i, lbl in enumerate(labels) if lbl == 1]
     target_indices = pos_indices
-    print(f"分析 {len(target_indices)} 个正样本序列以进行Motif发现...")
+    print(f"Analyzing {len(target_indices)} positive sequences for Motif discovery...")
     all_extracted_motifs = []
-    for idx in tqdm(target_indices, desc="扫描序列"):
+    for idx in tqdm(target_indices, desc="Scanning sequences"):
         seq = sequences[idx]
         embeddings, tokens, token_positions = get_token_embeddings_quiet(model_nt, tokenizer, seq, device)
         feature_vector = embeddings.mean(axis=0)
@@ -158,6 +158,6 @@ def main():
     output_file = SAVE_DIR / "top_motifs.json"
     with open(output_file, "w") as f:
         json.dump(sorted_counts, f, indent=4)
-    print(f"\nMotif分析结果已保存到 {output_file}")
+    print(f"\nMotif analysis results saved to {output_file}")
 if __name__ == "__main__":
     main()
