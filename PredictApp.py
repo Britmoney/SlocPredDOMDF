@@ -4,7 +4,6 @@ import json
 import numpy as np
 from flask import Flask, request, render_template, jsonify
 
-# 复用现有脚本中的能力
 import FeatureExtraction as fe
 import FinalModelTest as fmt
 
@@ -12,7 +11,6 @@ import FinalModelTest as fmt
 app = Flask(__name__)
 
 
-# 懒加载：首次请求时加载训练好的最终模型
 _MODEL_CACHE = {
 	"mlpc_model": None,
 	"keras_model": None,
@@ -36,7 +34,7 @@ def ensure_model_loaded(model_dir: str = "Trained_Models/Final_MLPC_Keras_DEAP_M
 
 
 def fasta_to_list(fasta_text: str):
-	"""将FASTA文本转换为 [(name, seq)] 列表。若无名称，自动生成。"""
+	"""Convert FASTA text to [(name, seq)] list. Auto-generate names if not provided."""
 	sequences = []
 	current_name = None
 	current_seq = []
@@ -55,7 +53,6 @@ def fasta_to_list(fasta_text: str):
 	if current_name is not None:
 		sequences.append((current_name, "".join(current_seq)))
 
-	# 若用户仅提供纯序列无">"头，做单条输入兼容
 	if not sequences:
 		pure = "".join([l.strip() for l in lines if l.strip()])
 		if pure:
@@ -64,7 +61,7 @@ def fasta_to_list(fasta_text: str):
 
 
 def sequences_to_embeddings(sequences):
-	"""将 [(name, seq)] 序列列表转换为特征矩阵和名称数组。"""
+	"""Convert [(name, seq)] sequence list to feature matrix and name array."""
 	emb_list = []
 	name_list = []
 	for name, seq in sequences:
@@ -73,10 +70,9 @@ def sequences_to_embeddings(sequences):
 			emb_list.append(emb)
 			name_list.append(name)
 		except Exception as e:
-			# 跳过异常序列
 			print(f"Sequence {name} failed: {e}")
 	if not emb_list:
-		raise ValueError("未能从输入中提取到有效特征，请检查序列格式与内容。")
+		raise ValueError("Failed to extract valid features from input. Please check sequence format and content.")
 	X = np.array(emb_list)
 	X = X.reshape(X.shape[0], -1)
 	return X, name_list
@@ -99,10 +95,8 @@ def predict_page():
 
 @app.route("/predict", methods=["POST"]) 
 def predict_submit():
-	# 加载模型
 	ensure_model_loaded()
 
-	# 解析输入：文本或文件
 	input_text = request.form.get("sequence_text", "").strip()
 	upload = request.files.get("sequence_file")
 
@@ -112,14 +106,11 @@ def predict_submit():
 	elif input_text:
 		content = input_text
 	else:
-		return jsonify({"error": "请粘贴序列或上传文件"}), 400
+		return jsonify({"error": "Please paste a sequence or upload a file"}), 400
 
-	# 将内容解析为序列列表
 	seqs = fasta_to_list(content)
-	# 特征提取
 	X, names = sequences_to_embeddings(seqs)
 	
-	# 预测
 	y_pred, ensemble_proba, mlpc_proba, keras_proba = fmt.final_model_predict(
 		_MODEL_CACHE["mlpc_model"],
 		_MODEL_CACHE["keras_model"],
@@ -128,7 +119,6 @@ def predict_submit():
 		X,
 	)
 
-	# 组织结果
 	results = []
 	for i, name in enumerate(names):
 		probs = ensemble_proba[i].tolist()
@@ -143,7 +133,6 @@ def predict_submit():
 			"best_score": best_score,
 		})
 
-	# 网页渲染
 	return render_template(
 		"index.html",
 		results=results,
@@ -154,10 +143,8 @@ def predict_submit():
 
 if __name__ == "__main__":
 	import socket
-	# 获取本机IP地址
 	def get_local_ip():
 		try:
-			# 连接到一个远程地址来获取本机IP
 			s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 			s.connect(("8.8.8.8", 80))
 			ip = s.getsockname()[0]
@@ -171,14 +158,12 @@ if __name__ == "__main__":
 	local_ip = get_local_ip()
 	
 	print("\n" + "="*60)
-	print("🚀 Flask应用已启动！")
+	print("Flask application started!")
 	print("="*60)
-	print(f"📍 本地访问:     http://127.0.0.1:{port}")
-	print(f"📍 局域网访问:   http://{local_ip}:{port}")
-	print(f"📍 调试模式:     {'开启' if debug_mode else '关闭'}")
+	print(f"Local access:     http://127.0.0.1:{port}")
+	print(f"LAN access:       http://{local_ip}:{port}")
+	print(f"Debug mode:       {'enabled' if debug_mode else 'disabled'}")
 	print("="*60)
-	print("\n💡 提示: 按 Ctrl+C 停止服务器\n")
+	print("\nTip: Press Ctrl+C to stop the server\n")
 	
 	app.run(host="0.0.0.0", port=port, debug=debug_mode)
-
-

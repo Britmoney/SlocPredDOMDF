@@ -7,7 +7,7 @@ import numpy as np
 from torch import nn
 import time
 
-# 固定随机种子
+# Fix random seed
 SEED = 123
 random.seed(SEED)
 np.random.seed(SEED)
@@ -106,16 +106,16 @@ def process_files(input_folder, output_folder):
    
     files = sorted([f for f in os.listdir(input_folder) if f.endswith(".txt")], key=natural_sort_key)
 
-    print(f"找到 {len(files)} 个文件，开始处理...")
+    print(f"Found {len(files)} files, starting processing...")
 
    
     for idx, file in enumerate(files, 1):
         input_file = os.path.join(input_folder, file)
         output_file = os.path.join(output_folder, f'class_{idx}.npz')
-        print(f"正在处理文件: {input_file}")
+        print(f"Processing file: {input_file}")
 
         sequences = read_fasta(input_file)
-        print(f"从 {input_file} 中读取到 {len(sequences)} 条序列")
+        print(f"Read {len(sequences)} sequences from {input_file}")
 
         features = []
         names = []
@@ -125,17 +125,17 @@ def process_files(input_folder, output_folder):
                 features.append(embedding)
                 names.append(name)
             except Exception as e:
-                print(f"处理序列 {name} 失败：{str(e)}")
+                print(f"Failed to process sequence {name}: {str(e)}")
 
         features_array = np.array(features)
         np.savez(output_file, names=names, embeddings=features_array)
-        print(f"降维后的特征向量已保存到 {output_file}")
+        print(f"Reduced feature vectors saved to {output_file}")
 
-    print(f"所有文件处理完成，耗时：{time.time() - start_time:.2f} 秒")
+    print(f"All files processed, time elapsed: {time.time() - start_time:.2f} seconds")
 
 
 if __name__ == "__main__":
-    input_folder = "Original_dataset"  # 换成你自己需要用于特征提取的文件
-    output_folder = "NT_traindata"  # 换成你自己需要用于保存特征向量的文件
+    input_folder = "Original_dataset"
+    output_folder = "NT_traindata"
     process_files(input_folder, output_folder)
 

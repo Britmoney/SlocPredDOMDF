@@ -4,38 +4,36 @@ from sklearn.neighbors import NearestNeighbors
 from sklearn.preprocessing import StandardScaler
 
 
-num_classes = 18  # 类别总数
-average_size = 1275  # 目标样本数量（平均值）
-input_dir = "NT_traindata"  # 输入目录
-output_dir = "NT_aftersampling_data"  # 输出目录
+num_classes = 18  
+average_size = 1275  
+input_dir = "NT_traindata"  
+output_dir = "NT_aftersampling_data"  
 
 
 class_labels = [
-    [1, 0, 0, 0, 0, 0, 0, 0, 0],  # class 1
-    [0, 1, 0, 0, 0, 0, 0, 0, 0],  # class 2
-    [0, 0, 0, 0, 1, 0, 0, 0, 0],  # class 3
-    [1, 1, 0, 0, 0, 0, 0, 0, 0],  # class 4
-    [1, 0, 0, 1, 0, 0, 0, 0, 0],  # class 5
-    [1, 0, 0, 0, 0, 0, 1, 0, 0],  # class 6
-    [1, 0, 0, 0, 0, 0, 0, 0, 1],  # class 7
-    [1, 1, 0, 0, 1, 0, 0, 0, 0],  # class 8
-    [1, 1, 0, 0, 0, 0, 1, 0, 0],  # class 9
-    [1, 1, 0, 0, 0, 0, 1, 1, 0],  # class 10
-    [1, 1, 1, 1, 0, 1, 0, 0, 0],  # class 11
-    [1, 1, 1, 1, 0, 0, 1, 0, 0],  # class 12
-    [1, 1, 1, 1, 0, 1, 1, 0, 0],  # class 13
-    [1, 1, 1, 1, 0, 0, 1, 1, 0],  # class 14
-    [1, 1, 1, 1, 0, 0, 1, 0, 1],  # class 15
-    [1, 1, 1, 1, 0, 1, 1, 1, 0],  # class 16
-    [1, 1, 1, 1, 0, 1, 1, 0, 1],  # class 17
-    [1, 1, 1, 1, 0, 1, 1, 1, 1],  # class 18
+    [1, 0, 0, 0, 0, 0, 0, 0, 0],  
+    [0, 1, 0, 0, 0, 0, 0, 0, 0],  
+    [0, 0, 0, 0, 1, 0, 0, 0, 0],  
+    [1, 1, 0, 0, 0, 0, 0, 0, 0],  
+    [1, 0, 0, 1, 0, 0, 0, 0, 0],  
+    [1, 0, 0, 0, 0, 0, 1, 0, 0],  
+    [1, 0, 0, 0, 0, 0, 0, 0, 1],  
+    [1, 1, 0, 0, 1, 0, 0, 0, 0],  
+    [1, 1, 0, 0, 0, 0, 1, 0, 0],  
+    [1, 1, 0, 0, 0, 0, 1, 1, 0],  
+    [1, 1, 1, 1, 0, 1, 0, 0, 0],  
+    [1, 1, 1, 1, 0, 0, 1, 0, 0],  
+    [1, 1, 1, 1, 0, 1, 1, 0, 0],  
+    [1, 1, 1, 1, 0, 0, 1, 1, 0],  
+    [1, 1, 1, 1, 0, 0, 1, 0, 1],  
+    [1, 1, 1, 1, 0, 1, 1, 1, 0],  
+    [1, 1, 1, 1, 0, 1, 1, 0, 1],  
+    [1, 1, 1, 1, 0, 1, 1, 1, 1],  
 ]
 
 os.makedirs(output_dir, exist_ok=True)
 
-# 1. 加载所有类别的原始数据并统计样本分布
-
-print("步骤1: 加载原始数据...")
+print("Step 1: Loading raw data...")
 raw_data = []  
 raw_names = [] 
 raw_labels = []  
@@ -51,12 +49,10 @@ for i in range(1, num_classes + 1):
     raw_names.append(names)
     raw_labels.append(labels)
     class_sizes.append(len(embeddings))
-    print(f"类别 {i}: 原始样本数 = {len(embeddings)}")
+    print(f"Class {i}: Original sample count = {len(embeddings)}")
 
-print("\n原始样本分布:", class_sizes)
+print("\nOriginal sample distribution:", class_sizes)
 
-
-# 2. 对多数类进行 ENN 下采样（>1275的类别）
 
 def enn_downsample(data, labels, target_size):
 
@@ -84,7 +80,7 @@ def enn_downsample(data, labels, target_size):
 
     return cleaned_data, cleaned_labels, selected_indices
 
-print("\n步骤2: 对多数类进行 ENN 下采样...")
+print("\nStep 2: Downsampling majority classes using ENN...")
 downsampled_data = []  
 downsampled_names = []  
 downsampled_labels = []  
@@ -96,13 +92,13 @@ for target_class in range(num_classes):
     current_size = len(embeddings)
 
     if current_size > average_size:
-        # 应用 ENN 下采样
+        # Apply ENN downsampling
         downsampled_embeddings, downsampled_labels_class, selected_indices = enn_downsample(
             embeddings, labels, average_size
         )
-        downsampled_names_class = names[selected_indices]  # 使用下采样后的索引提取名称
+        downsampled_names_class = names[selected_indices]  # Extract names using downsampled indices
 
-        # 存储下采样后的数据
+        # Store downsampled data
         downsampled_data.append(downsampled_embeddings)
         downsampled_names.append(downsampled_names_class)
         downsampled_labels.append(downsampled_labels_class)
@@ -111,9 +107,7 @@ for target_class in range(num_classes):
         downsampled_names.append(names)
         downsampled_labels.append(labels)
 
-    print(f"类别 {target_class + 1}: 下采样后样本数 = {len(downsampled_data[target_class])}")
-
-#3.对少数类样本进行上采样
+    print(f"Class {target_class + 1}: Sample count after downsampling = {len(downsampled_data[target_class])}")
 
 
 def adasyn_multilabel(data, labels, target_size, n_neighbors=5, beta=1.0, random_state=None):
@@ -128,7 +122,7 @@ def adasyn_multilabel(data, labels, target_size, n_neighbors=5, beta=1.0, random
         majority_indices = np.where(labels[:, label_idx] == 0)[0]
 
         if len(minority_indices) == 0:
-            print(f"警告: 标签 {label_idx} 的少数类样本数为 0，跳过该标签的样本生成。")
+            print(f"Warning: Minority class sample count for label {label_idx} is 0, skipping sample generation.")
             continue  
 
         minority_data = data[minority_indices]
@@ -194,7 +188,7 @@ def adasyn_multilabel(data, labels, target_size, n_neighbors=5, beta=1.0, random
         minority_data = data[minority_indices]
 
         if len(minority_data) == 0:
-            print(f"警告: 标签 {label_idx} 的少数类样本数为 0，无法生成额外样本。")
+            print(f"Warning: Minority class sample count for label {label_idx} is 0, cannot generate additional samples.")
             break  
 
         for _ in range(num_additional_samples):
@@ -223,11 +217,11 @@ def check_and_fill_samples(data, labels, target_size):
     current_size = len(data)
     if current_size < target_size:
         num_additional_samples = target_size - current_size
-        minority_indices = np.where(labels[:, 0] == 1)[0]  # 假设第一个标签是少数类
+        minority_indices = np.where(labels[:, 0] == 1)[0]  # Assume first label is minority class
         minority_data = data[minority_indices]
 
         if len(minority_data) == 0:
-            print("警告: 少数类样本数为 0，无法生成额外样本。")
+            print("Warning: Minority class sample count is 0, cannot generate additional samples.")
             return data, labels
 
        
@@ -246,7 +240,7 @@ def check_and_fill_samples(data, labels, target_size):
     return data, labels
 
 
-print("\n步骤3: 对少数类进行多标签 ADASYN 上采样...")
+print("\nStep 3: Multi-label ADASYN upsampling for minority classes...")
 final_data = []  
 final_names = []  
 final_labels = []  
@@ -272,23 +266,23 @@ for target_class in range(num_classes):
         final_names.append(current_names)
         final_labels.append(current_labels)
 
-    print(f"类别 {target_class + 1}: 最终样本数 = {len(final_data[target_class])}")
+    print(f"Class {target_class + 1}: Final sample count = {len(final_data[target_class])}")
 
 
-# 4. 对数据进行正则化
 
-print("\n步骤4: 对数据进行正则化...")
+
+print("\nStep 4: Normalizing data...")
 scaler = StandardScaler()  
 for i in range(num_classes):
     final_data[i] = scaler.fit_transform(final_data[i])  
 
 
-# 5. 验证并保存处理后的数据
 
-print("\n步骤5: 验证并保存数据...")
+
+print("\nStep 5: Validating and saving data...")
 for i in range(num_classes):
-    assert len(final_data[i]) == average_size, f"类别 {i + 1} 样本数不符!"
+    assert len(final_data[i]) == average_size, f"Class {i + 1} sample count mismatch!"
     output_path = os.path.join(output_dir, f"class_{i + 1}.npz")
     np.savez(output_path, names=final_names[i], embeddings=final_data[i], labels=final_labels[i])
 
-print("\n处理完成! 所有类别样本数均为1275.")
+print("\nProcessing complete! All class sample counts are 1275.")

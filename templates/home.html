@@ -1,77 +1,97 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Home - SlocPredDOMDF</title>
-    <link rel="stylesheet" href="/static/style.css" />
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Home - SlocPredDOMDF</title>
+	<link rel="stylesheet" href="/static/style.css" />
 </head>
+
 <body>
-    <header class="site-header">
-        <div class="container nav">
-            <div class="brand">
-                <a class="brand-link" href="/">SeqPred</a>
-            </div>
-            <nav class="nav-links">
-                <a href="/" class="active">Home</a>
-                <a href="/predict">Predict</a>
-                <a href="/contact">Contact</a>
-            </nav>
-        </div>
-    </header>
+	<header class="site-header">
+		<div class="container nav">
+			<div class="brand">
+				<a class="brand-link" href="/">SeqPred</a>
+			</div>
+			<nav class="nav-links">
+				<a href="/" class="active">Home</a>
+				<a href="/predict">Predict</a>
+				<a href="/contact">Contact</a>
+			</nav>
+		</div>
+	</header>
 
 	<main class="container">
 		<section class="card hero-card">
 			<h1 class="hero-title">SlocPredDOMDF: A Novel Subcellular Localization Predictor</h1>
-			<p class="hero-subtitle">An integrated architecture combining deep semantic features, sequence information, two-stage sampling and multimodal integration, for accurate localization prediction of mRNA in multiple subcellular compartments.</p>
+			<p class="hero-subtitle">An integrated architecture combining deep semantic features, sequence information,
+				two-stage sampling and multimodal integration, for accurate localization prediction of mRNA in multiple
+				subcellular compartments.</p>
 		</section>
 
 		<div class="section-divider" aria-hidden="true"></div>
 
-        <section class="card">
+		<section class="card">
 			<div class="panel-header">
 				<p class="panel-lead"><strong>What is mRNA Multi-label Subcellular Localization?</strong></p>
-				<p class="panel-lead-subtitle">mRNA multi-label subcellular localization refers to the phenomenon where mRNA molecules are simultaneously localized to multiple subcellular compartments within a cell. It is a crucial process in gene expression regulation and affects the translational efficiency, stability, and functional performance of mRNA.</p>
+				<p class="panel-lead-subtitle">mRNA multi-label subcellular localization refers to the phenomenon where
+					mRNA molecules are simultaneously localized to multiple subcellular compartments within a cell. It
+					is a crucial process in gene expression regulation and affects the translational efficiency,
+					stability, and functional performance of mRNA.</p>
 			</div>
 			<h1>PartOne Introduction</h1>
 			<div class="panel-content">
-				<p>The mRNA subcellular localization is an important research direction in molecular biology, and its scientific value is reflected in three aspects:</p>
+				<p>The mRNA subcellular localization is an important research direction in molecular biology, and its
+					scientific value is reflected in three aspects:</p>
 				<ol class="panel-list">
-					<li><span class="list-title">Spatiotemporal regulation:</span> It reveals the spatiotemporal specificity of gene expression regulation, providing a molecular-level explanation for understanding basic life processes such as cell differentiation and embryonic development.</li>
-					<li><span class="list-title">Disease mechanisms:</span> It clarifies the pathogenesis of major diseases including malignant tumors and neurodegenerative diseases.</li>
-					<li><span class="list-title">Therapeutic innovation:</span> It opens up new pathways for the development of novel nucleic acid drugs and the innovation of precise diagnosis and treatment protocols.</li>
+					<li><span class="list-title">Spatiotemporal regulation:</span> It reveals the spatiotemporal
+						specificity of gene expression regulation, providing a molecular-level explanation for
+						understanding basic life processes such as cell differentiation and embryonic development.</li>
+					<li><span class="list-title">Disease mechanisms:</span> It clarifies the pathogenesis of major
+						diseases including malignant tumors and neurodegenerative diseases.</li>
+					<li><span class="list-title">Therapeutic innovation:</span> It opens up new pathways for the
+						development of novel nucleic acid drugs and the innovation of precise diagnosis and treatment
+						protocols.</li>
 				</ol>
 				<div class="panel-highlight">
-					<p>We have developed a new multi-label prediction system, <strong>SLOCPREDDOMDF</strong>, which has the ability to simultaneously predict nine different localization sites, thereby enabling high-precision prediction of mRNA subcellular localization.</p>
+					<p>We have developed a new multi-label prediction system, <strong>SLOCPREDDOMDF</strong>, which has
+						the ability to simultaneously predict nine different localization sites, thereby enabling
+						high-precision prediction of mRNA subcellular localization.</p>
 				</div>
 			</div>
-        </section>
+		</section>
 
-        <section class="card">
+		<section class="card">
 			<div class="switch-header">
 				<h2>PartOne Our Prediction Framework</h2>
 				<button type="button" class="switch-toggle" data-target="framework-view">Switch</button>
 			</div>
 			<div class="framework-container" id="framework-view">
 				<div class="framework-panel framework-panel--image is-active" data-view="image">
-					<img src="{{ url_for('static', filename='Paper_Framework.png') }}" alt="Framework illustration of SLOCPREDDOMDF model">
+					<img src="{{ url_for('static', filename='Paper_Framework.png') }}"
+						alt="Framework illustration of SLOCPREDDOMDF model">
 				</div>
 				<div class="framework-panel framework-panel--text" data-view="text">
 					<h3 class="flow-title">Framework process of the SLOCPREDDOMDF model:</h3>
 					<ol class="flow-steps">
-						<li>In this study, mRNA sequences involving 18 categories with imbalanced distribution were obtained by processing data from RNALocate v2.0.</li>
+						<li>In this study, mRNA sequences involving 18 categories with imbalanced distribution were
+							obtained by processing data from RNALocate v2.0.</li>
 						<li>Nucleotide Transformer was used for feature extraction.</li>
-						<li>A two-stage sampling mechanism combining ADASYN and ENN was adopted to balance the dataset.</li>
-						<li>The DEAP algorithm was applied to optimize and search for the optimal weights of MLP and DNN classifiers, and the model was trained.</li>
+						<li>A two-stage sampling mechanism combining ADASYN and ENN was adopted to balance the dataset.
+						</li>
+						<li>The DEAP algorithm was applied to optimize and search for the optimal weights of MLP and DNN
+							classifiers, and the model was trained.</li>
 						<li>The trained ensemble model and fixed parameters were used to predict the test data.</li>
-						<li>DeepLift was utilized for interpretability analysis to evaluate the proportion of globally important features.</li>
+						<li>DeepLift was utilized for interpretability analysis to evaluate the proportion of globally
+							important features.</li>
 					</ol>
 				</div>
 			</div>
-        </section>
+		</section>
 
-        <section class="card">
-            <h2>PartThree Keywords</h2>
+		<section class="card">
+			<h2>PartThree Keywords</h2>
 			<div class="keyword-grid">
 				<div class="keyword-card">
 					<h3>Nucleotide Transformer</h3>
@@ -79,7 +99,8 @@
 				</div>
 				<div class="keyword-card">
 					<h3>MLPClassifier</h3>
-					<p>Multi-Layer Perceptron Classifier, a classification model based on artificial neural networks.</p>
+					<p>Multi-Layer Perceptron Classifier, a classification model based on artificial neural networks.
+					</p>
 				</div>
 				<div class="keyword-card">
 					<h3>DNN</h3>
@@ -98,7 +119,7 @@
 					<p>A feature attribution method based on the DeepLift algorithm.</p>
 				</div>
 			</div>
-        </section>
+		</section>
 	</main>
 
 	<script>
@@ -121,17 +142,16 @@
 		});
 	</script>
 
-    <footer class="site-footer">
-        <div class="container">
-            <span>© SeqPred</span>
-            <nav class="footer-links">
-                <a href="/">Home</a>
-                <a href="/predict">Predict</a>
-                <a href="/contact">Contact</a>
-            </nav>
-        </div>
-    </footer>
+	<footer class="site-footer">
+		<div class="container">
+			<span>© SeqPred</span>
+			<nav class="footer-links">
+				<a href="/">Home</a>
+				<a href="/predict">Predict</a>
+				<a href="/contact">Contact</a>
+			</nav>
+		</div>
+	</footer>
 </body>
+
 </html>
-
-
